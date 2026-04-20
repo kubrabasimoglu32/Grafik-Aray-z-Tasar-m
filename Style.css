@@ -1,0 +1,374 @@
+/* --- 1. GENEL AYARLAR VE TEMA --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1631; 
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- 2. ÜST BAR (TURKUAZ KISIM) --- */
+.top-bar {
+    background-color: #40e0d0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5%;
+    font-size: 13px;
+    color: #1a1631;
+}
+
+.top-nav-links a {
+    text-decoration: none;
+    color: #1a1631;
+    margin-right: 15px;
+    font-weight: 500;
+}
+
+.top-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 2px 10px;
+}
+
+.search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: #1a1631;
+}
+
+.social-icons a {
+    color: #1a1631;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+/* --- 3. ANA NAVİGASYON VE DROPDOWN --- */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    min-height: 80px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    height: 55px;
+    width: auto;
+    filter: brightness(0) invert(1);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    line-height: 1.1;
+    color: white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links > li {
+    position: relative;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* Dropdown Mekanizması */
+.dropdown {
+    padding: 15px 0;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #00f2ff;
+    list-style: none;
+    min-width: 220px;
+    border-radius: 8px;
+    padding: 10px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease-in-out;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 20px;
+    color: #1a1631;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    padding-left: 25px;
+}
+
+/* Ok İkonu Animasyonu */
+.nav-links i {
+    font-size: 10px;
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+.dropdown:hover > i {
+    transform: rotate(180deg);
+}
+
+/* --- 4. HERO SECTION --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5% 5%;
+    min-height: 70vh;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.highlight { color: #00f2ff; }
+
+.hero-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #b0aec2;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #00f2ff;
+    color: #1a1631;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.cta-button:hover { transform: scale(1.05); }
+
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-img {
+    width: 90%;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* --- 5. İÇERİK DÜZENİ VE SIDEBAR --- */
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.main-content { flex: 7; }
+.sidebar { flex: 3; display: flex; flex-direction: column; gap: 20px; }
+
+.card {
+    background-color: #2b264b;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+/* Sidebar Haber/Duyuru */
+.announcement-list { list-style: none; }
+.announcement-list li {
+    padding: 15px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+.announcement-list a {
+    color: #cfcde2;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.announcement-list a:hover { color: #00f2ff; }
+
+/* --- 6. PERSONEL VE YÖNETİM SAYFALARI --- */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.staff-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.staff-nav li a {
+    text-decoration: none;
+    color: #cfcde2;
+    font-size: 16px;
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+
+.staff-nav li.active a {
+    color: #00f2ff !important;
+    background: transparent !important;
+    border-bottom: 2px solid #00f2ff !important;
+    border-radius: 0 !important;
+}
+
+.image-wrapper {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Yönetim Kartları */
+.person-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.person-image {
+    width: 200px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.person-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- 7. İLETİŞİM VE DİĞER SAYFALAR --- */
+.contact-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.contact-info-card, .map-card {
+    flex: 1;
+    background-color: #1a2c42;
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.map-card { min-height: 450px; padding: 15px; }
+
+/* Haber Galerisi */
+.news-gallery {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.gallery-item img {
+    width: 100%;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.gallery-item img:hover { transform: scale(1.02); }
+
+/* --- 8. RESPONSIVE (MOBİL UYUMLULUK) --- */
+@media (max-width: 992px) {
+    .content-wrapper, .contact-grid { flex-direction: column; }
+    .staff-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-content h1 { font-size: 48px; }
+}
+
+@media (max-width: 768px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero-image-container { margin-top: 50px; justify-content: center; }
+    .nav-links { display: none; } /* Mobil menü buraya eklenebilir */
+    .staff-grid { grid-template-columns: repeat(2, 1fr); }
+    .staff-nav ul { flex-direction: column; }
+    .news-gallery { flex-direction: column; }
+}

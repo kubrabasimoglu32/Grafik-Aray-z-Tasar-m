@@ -42,7 +42,7 @@ resimler/: Directory containing image assets used in the design
 To view the project locally:
 
 Clone the repository:
-git clone https://github.com/kubrabasimoglu32/.git
+git clone [https://github.com/kubrabasimoglu32/.git](https://github.com/kubrabasimoglu32/samu-webpage-redesign.git)
 
 Navigate to the project directory and open index.html in any modern web browser.
 
@@ -94,7 +94,7 @@ resimler/: Projede kullanılan görsel varlıkların bulunduğu dizin
 Projeyi yerel ortamınızda görüntülemek için:
 
 Depoyu klonlayın:
-git clone https://github.com/kubrabasimoglu32/.git
+git clone [https://github.com/kubrabasimoglu32/.git](https://github.com/kubrabasimoglu32/samu-webpage-redesign.git)
 
 Proje dizinine gidin ve index.html dosyasını tarayıcınızda açın (dosyaya çift tıklayabilir veya Live Server kullanabilirsiniz).
 
